@@ -1,0 +1,96 @@
+@import "tailwindcss";
+
+@theme {
+  --font-serif: "Cormorant Garamond", Georgia, serif;
+  --font-handwriting: "Dancing Script", cursive;
+  --font-sans: "Inter", system-ui, sans-serif;
+
+  --color-burgundy-950: #120408;
+  --color-burgundy-900: #1E070E;
+  --color-burgundy-800: #2D0B16;
+  --color-wine-700: #4A0E1E;
+  --color-rose-600: #8B1538;
+  --color-rose-500: #A91D42;
+  --color-gold-400: #E5C158;
+  --color-gold-500: #D4AF37;
+  --color-gold-600: #AA8825;
+  --color-ivory-50: #FAF3EB;
+  --color-ivory-100: #F3E6D8;
+}
+
+@layer base {
+  html,
+  body {
+    margin: 0;
+    padding: 0;
+    min-height: 100%;
+    background-color: #120408;
+    color: #FAF3EB;
+    font-family: var(--font-sans);
+    overflow-x: hidden;
+  }
+}
+
+.font-serif-luxury {
+  font-family: var(--font-serif);
+}
+
+.font-handwriting {
+  font-family: var(--font-handwriting);
+}
+
+/* Velvet & Gold Luxury Textures */
+.velvet-surface {
+  background: radial-gradient(circle at 30% 25%, #6a1026 0%, #440817 45%, #26030c 100%);
+  box-shadow:
+    inset 0 1px 2px rgba(255, 255, 255, 0.14),
+    inset 0 -8px 20px rgba(0, 0, 0, 0.65),
+    0 20px 50px rgba(0, 0, 0, 0.75);
+}
+
+.velvet-lid {
+  background: radial-gradient(circle at 35% 20%, #7c142d 0%, #4e0a1b 50%, #2a040e 100%);
+  box-shadow:
+    inset 0 2px 3px rgba(255, 255, 255, 0.2),
+    inset 0 -4px 12px rgba(0, 0, 0, 0.6),
+    0 12px 24px rgba(0, 0, 0, 0.6);
+}
+
+.gold-ribbon {
+  background: linear-gradient(
+    135deg,
+    #f6e297 0%,
+    #d4af37 35%,
+    #aa821e 65%,
+    #f0d67d 100%
+  );
+  box-shadow:
+    inset 0 1px 1px rgba(255, 255, 255, 0.55),
+    0 2px 8px rgba(0, 0, 0, 0.45);
+}
+
+.gold-text-gradient {
+  background: linear-gradient(135deg, #F9E596 0%, #D4AF37 45%, #F3D97E 75%, #B88F22 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.perspective-1000 {
+  perspective: 1200px;
+}
+
+.preserve-3d {
+  transform-style: preserve-3d;
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+}
+::-webkit-scrollbar-track {
+  background: #120408;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(212, 175, 55, 0.3);
+  border-radius: 9999px;
+}
