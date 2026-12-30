@@ -1,23 +1,16 @@
 import React, { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Heart, Sparkles, X } from 'lucide-react';
-
-const MESSAGES = [
-  "Your smile makes even my ordinary days feel special.",
-  "I feel happy whenever I talk to you.",
-  "You have no idea how beautiful your eyes are.",
-  "Talking to you is becoming my favorite part of the day.",
-  "You make my world a little brighter without even trying.",
-  "I hope 2027 brings you everything your heart wishes for.",
-  "Sometimes, the smallest conversations become the most beautiful memories.",
-  "I just wanted you to know that you are someone truly special to me.",
-];
+import { translations, type Language } from '../i18n/translations';
 
 interface LettersSceneProps {
+  lang: Language;
   onAllOpened: () => void;
 }
 
-export const LettersScene: React.FC<LettersSceneProps> = ({ onAllOpened }) => {
+export const LettersScene: React.FC<LettersSceneProps> = ({ lang, onAllOpened }) => {
+  const t = translations[lang].letters;
+  const messages = t.messages;
   const [openedIds, setOpenedIds] = useState<number[]>([]);
   const [activeId, setActiveId] = useState<number | null>(null);
 
@@ -28,7 +21,7 @@ export const LettersScene: React.FC<LettersSceneProps> = ({ onAllOpened }) => {
     }
   };
 
-  const allOpened = openedIds.length === MESSAGES.length;
+  const allOpened = openedIds.length === messages.length;
 
   return (
     <motion.section
@@ -45,19 +38,19 @@ export const LettersScene: React.FC<LettersSceneProps> = ({ onAllOpened }) => {
         className="text-center max-w-2xl mb-10 sm:mb-14"
       >
         <p className="text-xs uppercase tracking-[0.35em] text-[#D4AF37]/80 mb-3">
-          {openedIds.length} of {MESSAGES.length} Letters Opened
+          {t.openedOf(openedIds.length, messages.length)}
         </p>
         <h2 className="font-serif-luxury text-3xl sm:text-5xl font-medium text-[#FAF3EB] tracking-wide mb-3">
-          Little Things I Want You To Know
+          {t.title}
         </h2>
         <p className="font-serif-luxury italic text-base sm:text-xl text-[#F3E6D8]/70">
-          Tap each envelope to read a note written for you
+          {t.subtitle}
         </p>
       </motion.div>
 
       {/* Envelopes Grid */}
       <div className="grid grid-cols-2 sm:grid-cols-4 gap-3.5 sm:gap-6 md:gap-7 max-w-4xl w-full">
-        {MESSAGES.map((_, index) => {
+        {messages.map((_, index) => {
           const isOpened = openedIds.includes(index);
           return (
             <motion.button
@@ -123,7 +116,7 @@ export const LettersScene: React.FC<LettersSceneProps> = ({ onAllOpened }) => {
             className="mt-14 flex flex-col items-center text-center"
           >
             <p className="font-serif-luxury italic text-lg text-[#F9E596]/90 mb-4">
-              You&apos;ve opened every note... there is one final letter waiting for you.
+              {t.finalHint}
             </p>
             <motion.button
               whileHover={{ scale: 1.05 }}
@@ -133,7 +126,7 @@ export const LettersScene: React.FC<LettersSceneProps> = ({ onAllOpened }) => {
             >
               <span className="flex items-center gap-2.5">
                 <Sparkles className="w-4 h-4 text-[#E5C158]" />
-                Open The Final Letter
+                {t.openFinalBtn}
                 <Sparkles className="w-4 h-4 text-[#E5C158]" />
               </span>
             </motion.button>
@@ -177,12 +170,12 @@ export const LettersScene: React.FC<LettersSceneProps> = ({ onAllOpened }) => {
 
               {/* Handwritten Message */}
               <p className="font-handwriting text-2xl sm:text-4xl leading-relaxed text-center text-[#3b0a18] my-4 sm:my-6">
-                &ldquo;{MESSAGES[activeId]}&rdquo;
+                &ldquo;{messages[activeId]}&rdquo;
               </p>
 
               {/* Footer */}
               <div className="mt-8 flex items-center justify-center text-xs uppercase tracking-[0.25em] text-[#8B1538]/60 font-serif-luxury">
-                Note 0{activeId + 1}
+                {t.noteLabel(activeId + 1)}
               </div>
             </motion.div>
           </motion.div>

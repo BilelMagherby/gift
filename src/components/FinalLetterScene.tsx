@@ -3,12 +3,15 @@ import { motion } from 'framer-motion';
 import { RotateCcw, Heart } from 'lucide-react';
 import { BloomingRose } from './BloomingRose';
 import { FloatingPetals } from './FloatingPetals';
+import { translations, type Language } from '../i18n/translations';
 
 interface FinalLetterSceneProps {
+  lang: Language;
   onReplay: () => void;
 }
 
-export const FinalLetterScene: React.FC<FinalLetterSceneProps> = ({ onReplay }) => {
+export const FinalLetterScene: React.FC<FinalLetterSceneProps> = ({ lang, onReplay }) => {
+  const t = translations[lang].final;
   return (
     <motion.section
       initial={{ opacity: 0 }}
@@ -44,20 +47,16 @@ export const FinalLetterScene: React.FC<FinalLetterSceneProps> = ({ onReplay }) 
           </div>
 
           <h1 className="font-serif-luxury text-3xl sm:text-5xl md:text-6xl font-semibold gold-text-gradient tracking-wide mb-6 sm:mb-8">
-            Happy New Year 2027
+            {t.title}
           </h1>
 
           <div className="space-y-4 sm:space-y-6 font-serif-luxury text-lg sm:text-2xl text-[#FAF3EB]/90 leading-relaxed">
-            <p>
-              May this year bring you endless happiness, beautiful moments, and countless reasons to smile.
-            </p>
-            <p className="italic text-[#F3E6D8]">
-              And if there&apos;s one thing I wish for this new year, it&apos;s to keep making you smile.
-            </p>
+            <p>{t.paragraph1}</p>
+            <p className="italic text-[#F3E6D8]">{t.paragraph2}</p>
           </div>
 
           <p className="mt-8 sm:mt-10 font-handwriting text-2xl sm:text-4xl text-[#E5C158]">
-            With a little love, just for you.
+            {t.signature}
           </p>
         </motion.div>
 
@@ -72,7 +71,7 @@ export const FinalLetterScene: React.FC<FinalLetterSceneProps> = ({ onReplay }) 
           className="mt-10 inline-flex items-center gap-2.5 px-7 py-3 rounded-full bg-white/5 hover:bg-white/10 text-[#F3E6D8]/80 hover:text-[#FAF3EB] font-serif-luxury text-sm sm:text-base tracking-[0.2em] uppercase border border-[#D4AF37]/30 transition-all duration-300 cursor-pointer"
         >
           <RotateCcw className="w-4 h-4 text-[#D4AF37]" />
-          Replay Experience
+          {t.replayBtn}
         </motion.button>
       </div>
     </motion.section>

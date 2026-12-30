@@ -3,12 +3,15 @@ import { motion, AnimatePresence } from 'framer-motion';
 import { Sparkles } from 'lucide-react';
 import { BloomingRose } from './BloomingRose';
 import { FloatingPetals } from './FloatingPetals';
+import { translations, type Language } from '../i18n/translations';
 
 interface GiftBoxSceneProps {
+  lang: Language;
   onComplete: () => void;
 }
 
-export const GiftBoxScene: React.FC<GiftBoxSceneProps> = ({ onComplete }) => {
+export const GiftBoxScene: React.FC<GiftBoxSceneProps> = ({ lang, onComplete }) => {
+  const t = translations[lang].gift;
   const [stage, setStage] = useState<'idle' | 'untying' | 'opening' | 'bloomed'>('idle');
 
   useEffect(() => {
@@ -51,13 +54,13 @@ export const GiftBoxScene: React.FC<GiftBoxSceneProps> = ({ onComplete }) => {
             className="text-center mb-8 sm:mb-14 max-w-xl px-2"
           >
             <p className="text-[11px] sm:text-sm uppercase tracking-[0.35em] text-[#D4AF37]/80 mb-3 sm:mb-4 font-light">
-              New Year 2027
+              {t.newYear}
             </p>
             <h1 className="font-serif-luxury text-2xl sm:text-5xl md:text-6xl font-medium tracking-wide text-[#FAF3EB] leading-tight mb-3 sm:mb-4">
-              A little surprise for someone special...
+              {t.title}
             </h1>
             <p className="font-serif-luxury italic text-base sm:text-2xl text-[#F3E6D8]/75">
-              Made with a little love, just for you.
+              {t.subtitle}
             </p>
           </motion.div>
         )}
@@ -195,7 +198,7 @@ export const GiftBoxScene: React.FC<GiftBoxSceneProps> = ({ onComplete }) => {
             >
               <span className="flex items-center gap-2.5">
                 <Sparkles className="w-4 h-4 text-[#E5C158] group-hover:rotate-12 transition-transform" />
-                OPEN YOUR GIFT
+                {t.openBtn}
                 <Sparkles className="w-4 h-4 text-[#E5C158] group-hover:-rotate-12 transition-transform" />
               </span>
             </motion.button>
@@ -212,7 +215,7 @@ export const GiftBoxScene: React.FC<GiftBoxSceneProps> = ({ onComplete }) => {
               onClick={onComplete}
               className="px-8 py-3.5 rounded-full bg-[#1E070E]/80 backdrop-blur-md text-[#F9E596] font-serif-luxury text-base sm:text-lg tracking-[0.2em] uppercase border border-[#D4AF37]/50 shadow-[0_0_25px_rgba(212,175,55,0.2)] hover:bg-[#2D0B16] transition-all duration-300 cursor-pointer"
             >
-              Read Your Letters
+              {t.readLettersBtn}
             </motion.button>
           )}
         </AnimatePresence>
