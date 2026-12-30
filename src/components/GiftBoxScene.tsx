@@ -51,7 +51,7 @@ export const GiftBoxScene: React.FC<GiftBoxSceneProps> = ({ lang, onComplete }) 
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -20, transition: { duration: 0.6 } }}
             transition={{ duration: 1.1, ease: 'easeOut' }}
-            className="text-center mb-8 sm:mb-14 max-w-xl px-2"
+            className="text-center mb-4 sm:mb-8 max-w-xl px-2"
           >
             <p className="text-[11px] sm:text-sm uppercase tracking-[0.35em] text-[#D4AF37]/80 mb-3 sm:mb-4 font-light">
               {t.newYear}
@@ -74,7 +74,7 @@ export const GiftBoxScene: React.FC<GiftBoxSceneProps> = ({ lang, onComplete }) 
             : { scale: 1, y: 0 }
         }
         transition={{ duration: 1.8, ease: [0.22, 1, 0.36, 1] }}
-        className="relative flex flex-col items-center justify-center perspective-1000"
+        className="relative mt-14 sm:mt-16 flex flex-col items-center justify-center perspective-1000"
       >
         {/* Warm Golden Glow from inside the box */}
         <motion.div
